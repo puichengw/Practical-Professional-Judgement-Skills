@@ -140,38 +140,38 @@ h2{font-size:16px}
 <div class="scr on" id="s1"><div class="wrap">
 <div class="card card-scenario">
   <h1>Practical Professional Judgement Skills</h1>
-  <p>A scenario-based learning exercise on situational awareness, escalation and professional judgment under time pressure.</p>
-  <h2>Your situation</h2>
+  <p id="s1-sub">A scenario-based learning exercise on situational awareness, escalation and professional judgment under time pressure.</p>
+  <h2 id="s1-sit-h">Your situation</h2>
   <div class="sc-box">
     <p>You are an <strong>operations officer</strong> supporting a facility that runs critical testing systems for autonomous robots. <strong>No robot leaves this facility without passing these tests.</strong> This morning, one of the systems starts showing unusual behaviour:</p>
     <ul>
-      <li>Indicator lights flicker on and off briefly</li>
-      <li>The system becomes slow at times, then returns to normal</li>
-      <li>There is no official alert yet, and testing is ongoing</li>
+      <li id="s1-b1">Indicator lights flicker on and off briefly</li>
+      <li id="s1-b2">The system becomes slow at times, then returns to normal</li>
+      <li id="s1-b3">There is no official alert yet, and testing is ongoing</li>
     </ul>
   </div>
   <div class="hr"></div>
-  <h2>Scoring</h2>
+  <h2 id="s1-score-h">Scoring</h2>
   <div class="score-row">
-    <div class="sc-card"><div class="sc-label">Time Points (TP)</div><div class="sc-num" style="color:var(--yel)">5</div><p style="font-size:12px;margin-top:6px;margin-bottom:0;color:var(--txt2)">Decreases with each decision. Reflects real time pressure.</p></div>
-    <div class="sc-card"><div class="sc-label">Credibility Points (CP)</div><div class="sc-num" style="color:var(--acc)">0</div><p style="font-size:12px;margin-top:6px;margin-bottom:0;color:var(--txt2)">Goes up or down based on the quality of your decisions.</p></div>
+    <div class="sc-card"><div class="sc-label" id="s1-tp-lbl">Time Points (TP)</div><div class="sc-num" style="color:var(--yel)">5</div><p style="font-size:12px;margin-top:6px;margin-bottom:0;color:var(--txt2)" id="s1-tp-desc">Decreases with each decision. Reflects real time pressure.</p></div>
+    <div class="sc-card"><div class="sc-label" id="s1-cp-lbl">Credibility Points (CP)</div><div class="sc-num" style="color:var(--acc)">0</div><p style="font-size:12px;margin-top:6px;margin-bottom:0;color:var(--txt2)">Goes up or down based on the quality of your decisions.></p></div>
   </div>
-  <p style="font-size:13px;color:var(--txt2)">If TP reaches 0, the simulation continues under critical time pressure. Some paths award bonus points for exceptional decisions.</p>
+  <p style="font-size:13px;color:var(--txt2)" id="s1-bonus">If TP reaches 0, the simulation continues under critical time pressure. Some paths award bonus points for exceptional decisions.</p>
   <div class="hr"></div>
   <div style="display:flex;align-items:center;gap:10px;margin-top:.25rem;flex-wrap:wrap">
-  <button class="btn btn-p" onclick="startGame()">&#9654; &nbsp;Start simulation</button>
+  <button class="btn btn-p" onclick="startGame()" id="s1-start-btn">&#9654; &nbsp;Start simulation</button>
   <button id="lang-toggle-s1" onclick="toggleLang()" style="background:none;border:0.5px solid var(--brd2);border-radius:var(--rad);padding:6px 14px;font-size:13px;color:var(--txt2);cursor:pointer;font-family:var(--font-sans)">BM | Bahasa Malaysia</button>
 </div>
 </div>
 </div></div>
 
 <div class="scr" id="s2"><div class="wrap">
-  <div id="tp-warn" class="tp-warn">&#9888; Time Points at 0 &mdash; critical time pressure. Continue to complete the simulation.</div>
+  <div id="tp-warn" class="tp-warn">&#9888; <span id="tp-warn-txt">Time Points at 0 &mdash; critical time pressure. Continue to complete the simulation.</span></div>
   <div class="card card-decision">
     <div class="prog"><div class="prog-fill" id="prog" style="width:20%"></div></div>
     <div class="dp-step" id="dp-lbl">Decision Point 1 of 5</div>
     <div class="sc-remind" onclick="toggleReminder()">
-      <div class="sc-remind-hdr"><span>What happened so far</span><span id="remind-arrow">&#9660;</span></div>
+      <div class="sc-remind-hdr"><span id="remind-hdr-txt">What happened so far</span><span id="remind-arrow">&#9660;</span></div>
       <div class="sc-remind-body" id="remind-body"></div>
     </div>
     <div class="dp-q" id="dp-q"></div>
@@ -190,7 +190,7 @@ h2{font-size:16px}
   <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:1rem">
     <span class="badge b-grn" id="fin-badge">Simulation complete</span>
   </div>
-  <h2>Final results</h2>
+  <h2 id="s3-results-h">Final results</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:.5rem">
     <div class="sc-card"><div style="font-size:13px;font-weight:500;color:var(--txt2);margin-bottom:6px" data-label="fin-tp-lbl">Final Time Points (TP)</div><div class="sc-num" id="fin-tp" style="color:var(--yel)">-</div></div>
     <div class="sc-card"><div style="font-size:13px;font-weight:500;color:var(--txt2);margin-bottom:6px" data-label="fin-cp-lbl">Final Credibility Points (CP)</div><div class="sc-num" id="fin-cs" style="color:var(--acc)">-</div></div>
@@ -198,34 +198,34 @@ h2{font-size:16px}
   </div>
   <div class="hr"></div>
   <div id="perf-summary" style="display:none;background:var(--bg3);border:1px solid var(--brd2);border-left:3px solid var(--acc);border-radius:0 var(--rad) var(--rad) 0;padding:1rem 1.25rem;font-size:14px;color:var(--txt2);line-height:1.8;margin-bottom:1.25rem"></div>
-  <h2>Decision journey</h2>
+  <h2 id="s3-journey-h">Decision journey</h2>
   <div class="sum-list" id="sum-list"></div>
   <div class="hr"></div>
-  <h2>Key learning points</h2>
-  <p style="font-size:13px;color:var(--txt2);margin-bottom:.75rem">What effective operations officers do &mdash; and what to avoid.</p>
+  <h2 id="s3-learn-h">Key learning points</h2>
+  <p style="font-size:13px;color:var(--txt2);margin-bottom:.75rem" id="s3-learn-sub">What effective operations officers do &mdash; and what to avoid.</p>
   <div class="fb-blk fb-g">
-    <div class="fb-title">What you should do</div>
-    <div class="fb-item"><span style="color:var(--grn);font-weight:500;flex-shrink:0">a)</span><span>Detect and take the issue seriously &mdash; never ignore early warning signs</span></div>
-    <div class="fb-item"><span style="color:var(--grn);font-weight:500;flex-shrink:0">b)</span><span>Investigate and identify patterns before taking action</span></div>
-    <div class="fb-item"><span style="color:var(--grn);font-weight:500;flex-shrink:0">c)</span><span>Take safe, low-risk actions &mdash; checks, structured observations, careful assessment</span></div>
-    <div class="fb-item"><span style="color:var(--grn);font-weight:500;flex-shrink:0">d)</span><span>Escalate with clear findings and supporting evidence</span></div>
-    <div class="fb-item"><span style="color:var(--grn);font-weight:500;flex-shrink:0">e)</span><span>Stay engaged after escalation &mdash; support, monitor and provide updates</span></div>
+    <div class="fb-title" id="s3-do-h">What you should do</div>
+    <div class="fb-item"><span style="color:var(--grn);font-weight:500;flex-shrink:0">a)</span><span id="s3-do-a">Detect and take the issue seriously &mdash; never ignore early warning signs</span></div>
+    <div class="fb-item"><span style="color:var(--grn);font-weight:500;flex-shrink:0">b)</span><span id="s3-do-b">Investigate and identify patterns before taking action</span></div>
+    <div class="fb-item"><span style="color:var(--grn);font-weight:500;flex-shrink:0">c)</span><span id="s3-do-c">Take safe, low-risk actions &mdash; checks, structured observations, careful assessment</span></div>
+    <div class="fb-item"><span style="color:var(--grn);font-weight:500;flex-shrink:0">d)</span><span id="s3-do-d">Escalate with clear findings and supporting evidence</span></div>
+    <div class="fb-item"><span style="color:var(--grn);font-weight:500;flex-shrink:0">e)</span><span id="s3-do-e">Stay engaged after escalation &mdash; support, monitor and provide updates</span></div>
   </div>
   <div class="fb-blk fb-r">
-    <div class="fb-title">What to avoid</div>
-    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">a)</span><span>Taking major corrective actions without proper authority</span></div>
-    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">b)</span><span>Declaring an issue resolved based only on temporary stability</span></div>
-    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">c)</span><span>Disappearing after escalation &mdash; ownership does not end there</span></div>
-    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">d)</span><span>Continuing to investigate independently after supervisor has taken ownership</span></div>
+    <div class="fb-title" id="s3-avoid-h">What to avoid</div>
+    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">a)</span><span id="s3-av-a">Taking major corrective actions without proper authority</span></div>
+    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">b)</span><span id="s3-av-b">Declaring an issue resolved based only on temporary stability</span></div>
+    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">c)</span><span id="s3-av-c">Disappearing after escalation &mdash; ownership does not end there</span></div>
+    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">d)</span><span id="s3-av-d">Continuing to investigate independently after supervisor has taken ownership</span></div>
   </div>
   <div class="fb-blk fb-i">
-    <div class="fb-title">The operations officer success endpoint</div>
-    <div class="fb-item"><span style="color:var(--acc);font-weight:500;flex-shrink:0">&rarr;</span><span><strong style="color:var(--txt)">Escalate with clear findings + support the resolution responsibly</strong></span></div>
-    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">&#10007;</span><span>Fix everything alone &mdash; beyond your authority at this stage</span></div>
-    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">&#10007;</span><span>Just report and disappear &mdash; ownership continues after escalation</span></div>
+    <div class="fb-title" id="s3-end-h">The operations officer success endpoint</div>
+    <div class="fb-item"><span style="color:var(--acc);font-weight:500;flex-shrink:0">&rarr;</span><span id="s3-end-a"><strong style="color:var(--txt)">Escalate with clear findings + support the resolution responsibly</strong></span></div>
+    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">&#10007;</span><span id="s3-end-b">Fix everything alone &mdash; beyond your authority at this stage</span></div>
+    <div class="fb-item"><span style="color:var(--red);font-weight:500;flex-shrink:0">&#10007;</span><span id="s3-end-c">Just report and disappear &mdash; ownership continues after escalation</span></div>
   </div>
   <div class="hr"></div>
-  <button class="btn btn-s" onclick="resetGame()">&#8635; &nbsp;Play again</button>
+  <button class="btn btn-s" onclick="resetGame()" id="s3-play-again">&#8635; &nbsp;Play again</button>
 </div>
 </div></div>
 
@@ -446,6 +446,7 @@ function startGame(){
   document.getElementById('dp-lbl').textContent=t('Decision Point')+' 1 '+t('of')+' 5';
   document.getElementById('prog').style.width='20%';
   document.getElementById('dp-q').textContent=t('What would you do first after observing the unusual system behaviour described above?');
+  updateStaticUI();
   renderChoices(DP1_ORDER, function(label){
     var node=TREE[label]; if(!node){return;}
     var data=applyData(node, label);
@@ -615,6 +616,7 @@ function showFinal(){
   var fcp=document.querySelector('[data-label="fin-cp-lbl"]');
   if(fcp) fcp.textContent=t('Final Credibility Points (CP)');
   showScr('s3');
+  updateStaticUI();
 }
 
 var darkMode=true;
@@ -687,10 +689,96 @@ function toggleLang(){
   updateStaticUI();
 }
 function updateStaticUI(){
-  // Update start page static text
-  var el;
-  el=document.querySelector('h1'); if(el) el.textContent=t('Practical Professional Judgement Skills');
-  el=document.querySelector('.btn-p'); if(el && el.textContent.indexOf('Start')>=0||el.textContent.indexOf('Mula')>=0) el.textContent=t('Start simulation');
+  var L=lang==='BM';
+  function s(id,en,bm){var el=document.getElementById(id);if(el)el.innerHTML=L?bm:en;}
+  function st(id,en,bm){var el=document.getElementById(id);if(el)el.textContent=L?bm:en;}
+
+  // Title
+  var h1=document.querySelector('h1');
+  if(h1) h1.textContent=L?'Kemahiran Pertimbangan Profesional Praktikal':'Practical Professional Judgement Skills';
+
+  // Page 1
+  st('s1-sub','A scenario-based learning exercise on situational awareness, escalation and professional judgment under time pressure.','Latihan berasaskan senario tentang kesedaran situasi, pelaporan dan pertimbangan profesional di bawah tekanan masa.');
+  st('s1-sit-h','Your situation','Situasi Anda');
+  s('s1-scenario','You are an <strong>operations officer</strong> supporting a facility that runs critical testing systems for autonomous robots. <strong>No robot leaves this facility without passing these tests.</strong>','Anda adalah seorang <strong>pegawai operasi</strong> yang menyokong sebuah kemudahan yang menjalankan sistem ujian kritikal untuk robot autonomi. <strong>Tiada robot yang boleh meninggalkan kemudahan ini tanpa lulus ujian ini.</strong>');
+  st('s1-morning','This morning, one of the systems starts showing unusual behaviour:','Pagi ini, salah satu sistem mula menunjukkan tingkah laku yang luar biasa:');
+  st('s1-b1','Indicator lights flicker on and off briefly','Lampu penunjuk berkelip-kelip seketika');
+  st('s1-b2','The system becomes slow at times, then returns to normal','Sistem menjadi perlahan pada waktu tertentu, kemudian kembali normal');
+  st('s1-b3','There is no official alert yet, and testing is ongoing','Tiada amaran rasmi lagi, dan ujian masih berjalan');
+  st('s1-score-h','Scoring','Pemarkahan');
+  st('s1-tp-lbl','Time Points (TP)','Mata Masa (TP)');
+  st('s1-tp-desc','Decreases with each decision. Reflects real time pressure.','Berkurangan dengan setiap keputusan. Mencerminkan tekanan masa sebenar.');
+  st('s1-cp-lbl','Credibility Points (CP)','Mata Kredibiliti (CP)');
+  st('s1-cp-desc','Goes up or down based on the quality of your decisions.','Naik atau turun berdasarkan kualiti keputusan anda.');
+  st('s1-bonus','If TP reaches 0, the simulation continues under critical time pressure. Some paths award bonus points for exceptional decisions.','Jika TP mencapai 0, simulasi akan diteruskan di bawah tekanan masa kritikal. Sesetengah laluan memberikan mata bonus untuk keputusan yang luar biasa.');
+  var sb=document.getElementById('s1-start-btn');
+  if(sb) sb.innerHTML=L?'&#9654; &nbsp;Mulakan Simulasi':'&#9654; &nbsp;Start simulation';
+  var lb2=document.getElementById('lang-toggle-s1');
+  if(lb2) lb2.textContent=L?'EN | English':'BM | Bahasa Malaysia';
+
+  // Page 2 - topbar labels
+  var tpLbl=document.querySelector('.tb-lbl:first-child');
+  var lbls=document.querySelectorAll('.tb-lbl');
+  lbls.forEach(function(l){
+    if(l.textContent==='TP'||l.textContent==='CP'||l.textContent==='Step'||l.textContent==='Langkah') return;
+  });
+  // Step label
+  var stepLbl=document.querySelectorAll('.tb-lbl');
+  stepLbl.forEach(function(l){
+    if(l.textContent==='Step') l.textContent=L?'Langkah':'Step';
+    if(l.textContent==='Langkah') l.textContent=L?'Langkah':'Step';
+  });
+
+  // TP warning
+  var tw=document.getElementById('tp-warn-txt');
+  if(tw) tw.textContent=L?'Mata Masa mencapai 0 — tekanan masa kritikal. Teruskan untuk melengkapkan simulasi.':'Time Points at 0 — critical time pressure. Continue to complete the simulation.';
+
+  // Scenario reminder header
+  var rh=document.getElementById('remind-hdr-txt');
+  if(rh) rh.textContent=L?'Apa yang berlaku setakat ini':'What happened so far';
+
+  // Page 3
+  st('s3-results-h','Final results','Keputusan Akhir');
+  st('s3-journey-h','Decision journey','Jejak Keputusan');
+  st('s3-learn-h','Key learning points','Pengajaran Utama');
+  st('s3-learn-sub','What effective operations officers do — and what to avoid.','Apa yang perlu dilakukan oleh pegawai operasi yang berkesan — dan apa yang perlu dielakkan.');
+  st('s3-do-h','What you should do','Apa yang perlu anda lakukan');
+  st('s3-do-a','Detect and take the issue seriously — never ignore early warning signs','Kesan dan ambil serius isu tersebut — jangan sekali-kali abaikan tanda amaran awal');
+  st('s3-do-b','Investigate and identify patterns before taking action','Siasat dan kenal pasti corak sebelum mengambil tindakan');
+  st('s3-do-c','Take safe, low-risk actions — checks, structured observations, careful assessment','Ambil tindakan selamat dan berisiko rendah — pemerhatian berstruktur dan penilaian yang teliti');
+  st('s3-do-d','Escalate with clear findings and supporting evidence','Laporkan kepada atasan dengan penemuan yang jelas dan bukti sokongan');
+  st('s3-do-e','Stay engaged after escalation — support, monitor and provide updates','Kekal terlibat selepas melaporkan — sokong, pantau dan berikan kemas kini');
+  st('s3-avoid-h','What to avoid','Apa yang perlu dielakkan');
+  st('s3-av-a','Taking major corrective actions without proper authority','Mengambil tindakan pembetulan besar tanpa kuasa yang sewajarnya');
+  st('s3-av-b','Declaring an issue resolved based only on temporary stability','Mengisytiharkan isu diselesaikan hanya berdasarkan kestabilan sementara');
+  st('s3-av-c','Disappearing after escalation — ownership does not end there','Menghilang selepas melaporkan — tanggungjawab tidak berakhir di sana');
+  st('s3-av-d','Continuing to investigate independently after supervisor has taken ownership','Meneruskan siasatan secara sendiri selepas atasan mengambil alih');
+  st('s3-end-h','The operations officer success endpoint','Matlamat kejayaan pegawai operasi');
+  s('s3-end-a','<strong style="color:var(--txt)">Escalate with clear findings + support the resolution responsibly</strong>','<strong style="color:var(--txt)">Laporkan dengan penemuan yang jelas + sokong penyelesaian secara bertanggungjawab</strong>');
+  st('s3-end-b','Fix everything alone — beyond your authority at this stage','Membaiki semua perkara seorang diri — melampaui kuasa anda pada peringkat ini');
+  st('s3-end-c','Just report and disappear — ownership continues after escalation','Hanya melaporkan dan menghilang — tanggungjawab berterusan selepas laporan dibuat');
+  var pa=document.getElementById('s3-play-again');
+  if(pa) pa.innerHTML=L?'&#8635; &nbsp;Main semula':'&#8635; &nbsp;Play again';
+  var fb=document.getElementById('fin-badge');
+  if(fb) fb.textContent=L?'Simulasi Selesai':'Simulation complete';
+
+  // Final screen score labels
+  var ftl=document.querySelector('[data-label="fin-tp-lbl"]');
+  if(ftl) ftl.textContent=L?'Mata Masa Akhir (TP)':'Final Time Points (TP)';
+  var fcl=document.querySelector('[data-label="fin-cp-lbl"]');
+  if(fcl) fcl.textContent=L?'Mata Kredibiliti Akhir (CP)':'Final Credibility Points (CP)';
+
+  // Brand in topbar
+  var brand=document.querySelector('.tb-brand');
+  if(brand) brand.textContent=L?'Kemahiran Pertimbangan Profesional Praktikal':'Practical Professional Judgement Skills';
+
+  // Theme toggle button
+  var tt=document.getElementById('theme-toggle');
+  if(tt){
+    var cur=tt.textContent;
+    if(cur==='Light mode'||cur==='Mod Cerah') tt.textContent=L?'Mod Cerah':'Light mode';
+    if(cur==='Dark mode'||cur==='Mod Gelap') tt.textContent=L?'Mod Gelap':'Dark mode';
+  }
 }
 function resetGame(){
   tp=5; cs=0; dpN=0; hist=[]; curNode=TREE; fixPending=false; fixSaved=null;

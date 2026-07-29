@@ -406,7 +406,7 @@ function renderChoices(labels,cb){
     var b=document.createElement('button'); b.className='cb';
     var letter=String.fromCharCode(65+i);
     var lbl=document.createElement('span'); lbl.className='cb-lbl'; lbl.textContent=letter+' — ';
-    var txt=document.createElement('span'); txt.className='cb-txt'; txt.textContent=label;
+    var txt=document.createElement('span'); txt.className='cb-txt'; txt.textContent=tChoice(label)||label;
     b.appendChild(lbl); b.appendChild(txt);
     var desc=tDesc(label)||CHOICE_DESCS[label];
     if(desc){
@@ -558,7 +558,7 @@ function applyFix(outcome){
     node=choices[label+'__'+alt];
   }
   if(!node){showFinal();return;}
-  var displayLbl=label+' ('+(outcome==='success'?'Successful':'Failed')+')';
+  var displayLbl=(tChoice(label)||label)+' ('+(lang==='BM'?(outcome==='success'?'Berjaya':'Gagal'):(outcome==='success'?'Successful':'Failed'))+')';
   var data=applyData(node, displayLbl);
   var hasNext=Object.keys(node.choices||{}).length>0 && dpN<5;
   showOutcome(data.text, data.tp||0, data.cs||0, data.bonus, data.btp||0, data.bcs||0, hasNext);

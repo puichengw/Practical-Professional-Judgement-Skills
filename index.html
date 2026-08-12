@@ -157,7 +157,6 @@ h2{font-size:16px}
     <div class="sc-card"><div class="sc-label">Time Points</div><div class="sc-num" style="color:var(--yel)">5</div><p style="font-size:12px;margin-top:6px;margin-bottom:0;color:var(--txt2)">Decreases with each decision. Reflects real time pressure.</p></div>
     <div class="sc-card"><div class="sc-label">Credibility Points</div><div class="sc-num" style="color:var(--acc)">0</div><p style="font-size:12px;margin-top:6px;margin-bottom:0;color:var(--txt2)">Goes up or down. Reflects quality of judgment and decisions.</p></div>
   </div>
-  <p style="font-size:13px;color:var(--txt2)">If TP reaches 0, the simulation continues under critical time pressure. Some paths award bonus points for exceptional decisions.</p>
   <div class="hr"></div>
   <button class="btn btn-p" onclick="startGame()">&#9654; &nbsp;Start simulation</button>
   <button class="btn btn-s" onclick="window.location.href='index-bm.html'" style="font-size:13px">🇲🇾 Bahasa Malaysia</button>
@@ -352,7 +351,7 @@ function showOutcome(txt,dtp,dcs,bonus,btp,bcs,hasNext){
 var CHOICE_DESCS={
   'Monitor the condition':'Watch and observe the system carefully before taking any action.',
   'Investigate':'Examine the system closely to understand what is causing the behaviour.',
-  'Inform your superior':'Raise the issue to your superior without much information.',
+  'Inform your superior':'Raise the issue to your superior.',
   'Escalate with findings':'Bring your clear observations and evidence to your superior now.',
   'Attempt to fix independently':'Use your findings to try to resolve the issue yourself.',
   'Investigate further':'Continue investigating on your own to find the root cause.',
